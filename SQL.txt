@@ -1,0 +1,144 @@
+sql
+ed file name.sql
+@filename = open
+
+ 
+
+
+Practical = 8
+
+
+Not pad copy 
+
+CREATE TABLE product (
+    product_id NUMBER PRIMARY KEY,
+    product_name VARCHAR2(50),
+    sup_name VARCHAR2(50),
+    unit_price NUMBER
+);
+
+INSERT INTO product VALUES (1, 'Maggie', 'Shiva', 30);
+INSERT INTO product VALUES (2, 'Monaco', 'Shubham', 15);
+INSERT INTO product VALUES (3, 'Pasta', 'Ram', 20);
+INSERT INTO product VALUES (4, 'Macroni', 'Shreshtha', 25);
+INSERT INTO product VALUES (5, 'Cheese', 'Amul', 30);
+COMMIT;
+
+----------------------------------------------------------
+CMD:
+
+@table1.sql
+
+CREATE TABLE product_price_history (
+    product_id NUMBER,
+    product_name VARCHAR2(50),
+    sup_name VARCHAR2(50),
+    unit_price NUMBER
+);
+
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE TRIGGER trg_product_update
+BEFORE UPDATE OF unit_price ON product
+FOR EACH ROW
+BEGIN
+    INSERT INTO product_price_history (product_id, product_name, sup_name, unit_price)
+    VALUES (:OLD.product_id, :OLD.product_name, :OLD.sup_name, :OLD.unit_price);
+    
+    DBMS_OUTPUT.PUT_LINE('Trigger is Fired');
+END;
+/
+
+UPDATE product SET unit_price = 35 WHERE product_id = 1;
+SELECT * FROM product_price_history;
+
+---------------------------------------------------------------
+
+
+practical = 9
+
+
+CMD:
+
+
+CREATE TABLE emp (
+    eid NUMBER(38),
+    enm VARCHAR2(20),
+    sal NUMBER(38),
+    dept VARCHAR2(20)
+);
+
+INSERT INTO emp VALUES (101, 'Sumit', 25500, 'IT');
+INSERT INTO emp VALUES (102, 'Rahul', 67500, 'HR');
+INSERT INTO emp VALUES (103, 'Karan', 35500, 'SALES');
+COMMIT;
+
+note pade : edit practical9.sql
+
+
+CREATE OR REPLACE PROCEDURE find_emp (p_eid IN NUMBER) IS
+    v_enm  emp.enm%TYPE;
+    v_sal  emp.sal%TYPE;
+    v_dept emp.dept%TYPE;
+BEGIN
+    SELECT enm, sal, dept 
+    INTO v_enm, v_sal, v_dept
+    FROM emp
+    WHERE eid = p_eid;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_enm);
+    DBMS_OUTPUT.PUT_LINE('Salary        : ' || v_sal);
+    DBMS_OUTPUT.PUT_LINE('Department    : ' || v_dept);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Employee ID not found!');
+END;
+/
+
+DECLARE
+    n NUMBER;
+BEGIN
+    n := &N;
+    find_emp(n);
+END;
+/
+
+
+CMD Run : SET SERVEROUTPUT ON;
+@practical9
+
+
+----------------------------------------------------------------
+
+
+
+Practical 10 :
+
+
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2> Create Object from JSON String </h2>
+<p id="demo"></p>
+
+<script>
+var text = '{"employee":[' +
+'{"firstName":"Smith","lastName":"Doe"},' +
+'{"firstName":"Anna","lastName":"John"},' +
+'{"firstName":"Peter","lastName":"James"}]}';
+
+var obj = JSON.parse(text);
+
+document.getElementById("demo").innerHTML = obj.employee[1].firstName + " " + obj.employee[1].lastName;
+</script>
+
+</body>
+</html>
+
+
+
+
